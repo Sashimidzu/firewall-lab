@@ -1,6 +1,5 @@
 from contextlib import redirect_stdout, redirect_stderr
 from io import StringIO
-from ipaddress import IPv4Address
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,6 +10,7 @@ from firewall.core import ACL, decode
 from firewall.demo import demo, fixture
 from firewall.engine import Engine
 from firewall.live import script, verdict
+from firewall.stats import render
 
 
 class FirewallTests(unittest.TestCase):
@@ -114,3 +114,15 @@ class FirewallTests(unittest.TestCase):
         self.assertIn('oifname "lo"', script("lo", "output", "test", 42))
         with self.assertRaises(ValueError):
             script('lo"', "input", "test", 42)
+
+    def test_dashboard(self):
+        with TemporaryDirectory() as folder:
+            log, output = Path(folder) / "events.jsonl", Path(folder) / "stats.html"
+            demo(self.engine)
+            log.write_text(self.log.getvalue().replace("web", "<tag>"))
+            render(log, output)
+            html = output.read_text()
+            self.assertIn("&lt;tag&gt;", html)
+            self.assertNotIn("<tag>", html)
+            self.assertEqual(html.count('<tr class="deny">'), 4)
+            self.assertEqual(html.count('<tr class="allow">'), 4)

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firewall Lab · Журнал IPv4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f7;color:#152c40;font:17px Arial,sans-serif}
+main{max-width:1210px;margin:auto;padding:28px 32px}
+header,section,aside{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{padding:21px 32px;background:#112c43;color:white;font-size:17px}
+header strong{letter-spacing:2px}header span{color:#bde9ea}h1{font-size:30px;margin:0}
+aside{color:#52697b;margin-bottom:24px}aside h1{color:#112c43}
+section{background:white;border:1px solid #d7e2eb;border-radius:12px;padding:19px 28px;margin-bottom:22px}
+section div{flex:1;font-weight:600;color:#425c71}
+section strong{display:block;font-size:34px;margin-top:6px;color:#142d43}
+.allow strong,.allow td:last-child{color:#067461}.deny strong,.deny td:last-child{color:#b43a2a}
+article{flex:1.7}article div{font-size:15px;position:relative;padding:4px 0 8px}b{float:right}
+i{display:block;position:absolute;bottom:2px;height:4px;background:#268ca0;border-radius:2px}
+table{border-spacing:0;width:100%;background:white;border:1px solid #d7e2eb;border-radius:10px;overflow:hidden}
+th,td{padding:13px 14px;text-align:left;white-space:nowrap}th{background:#dbe7ee;font-size:16px}
+td{border-top:1px solid #e3ebef;font:16px Menlo,monospace}
+td:last-child{font-weight:bold}td:nth-child(1){color:#456178}footer{margin-top:16px;font-size:15px;color:#52697b}
+</style>
+<header><strong>FIREWALL LAB</strong><span>IPv4 &nbsp; / &nbsp; $date &nbsp; UTC</span></header>
+<main>
+<aside><h1>$title</h1>Журнал решений</aside>
+<section>
+<div>Пакетов<strong>$total</strong></div>
+<div class="allow">Разрешено<strong>$allowed</strong></div>
+<div class="deny">Заблокировано<strong>$denied</strong></div>
+<article>$bars</article>
+</section>
+<table><thead><tr><th>Время UTC</th><th>Протокол</th><th>Источник</th><th>Назначение</th><th>Правило</th><th>Решение</th></tr></thead>
+<tbody>$rows</tbody></table>
+<footer>Показано последних записей: $shown из $total</footer>
+</main>
+</html>
