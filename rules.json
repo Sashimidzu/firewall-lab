@@ -1,0 +1,13 @@
+{
+  "default": "deny",
+  "rules": [
+    {"priority": 10, "name": "quarantine", "src": "192.0.2.99", "action": "deny"},
+    {"priority": 20, "name": "web", "proto": "TCP", "src": "192.0.2.0/24", "dst": "198.51.100.7", "dport": 443, "action": "allow"},
+    {"priority": 30, "name": "no-telnet", "proto": "TCP", "dport": 23, "action": "deny"},
+    {"priority": 40, "name": "dns", "proto": "UDP", "dst": "198.51.100.53", "dport": 53, "action": "allow"},
+    {"priority": 50, "name": "echo", "proto": "ICMP", "icmp_type": 8, "action": "allow", "pps": 2},
+    {"priority": 60, "name": "udp-stop", "proto": "UDP", "dst": "127.0.0.1", "dport": 39002, "action": "deny"},
+    {"priority": 70, "name": "udp-pass", "proto": "UDP", "dst": "127.0.0.1", "dport": 39001, "action": "allow"},
+    {"priority": 80, "name": "loopback", "src": "127.0.0.0/8", "dst": "127.0.0.0/8", "action": "allow"}
+  ]
+}
